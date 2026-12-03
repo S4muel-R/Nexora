@@ -4,8 +4,8 @@
 |---|---|
 | Código | S3-03 / S4-03 (casos CA01 – CA16 del backlog original) · S7-14 (accesibilidad) · ADLCDS-112 – 116 |
 | Responsables | Wilberth (diseño), Luis (API), Samuel (interfaz) |
-| Versión | 1.2 |
-| Fecha | 2026-11-18 |
+| Versión | 1.3 |
+| Fecha | 2026-12-03 |
 | Norma | ISO/IEC/IEEE 29119-3, "Test Case Specification" |
 | Plan | [Plan de pruebas](Plan-de-pruebas.md) |
 
@@ -17,17 +17,17 @@ a la última ejecución registrada en el [Registro de ejecución](Registro-de-ej
 
 | Nivel | Casos | Pruebas automatizadas | Historias |
 |---|---|---|---|
-| API e integración (CP-A) | 50 | 111 (pytest) | HU01 – HU12, RN, RNF |
+| API e integración (CP-A) | 51 | 114 (pytest) | HU01 – HU12, RN, RNF |
 | Unitarias de interfaz (CP-U) | 15 | 50 (Vitest) | HU01 – HU05, HU07 – HU12 |
 | Sistema (CP-S) | 34 | 68 (Playwright: 34 × 2 dispositivos), también sobre la versión compilada y con latencia | HU01 – HU12, RNF03, RNF04, WCAG |
 | Seguridad (CP-SEG) | 4 | Herramientas de análisis (no se cuentan como pruebas automatizadas) | RNF de seguridad |
-| **Total** | **103** | **229** | |
+| **Total** | **104** | **232** | |
 
-Resultado de la última ejecución: **103 de 103 casos aprobados** (CP-SEG01 con riesgo residual aceptado; CP-SEG04
-aprobado tras corregir INC-006; CP-S25, CP-S29 y CP-S10 tras corregir INC-010, INC-011 e INC-012).
+Resultado de la última ejecución: **104 de 104 casos aprobados** (CP-SEG01 con riesgo residual aceptado; CP-SEG04
+aprobado tras corregir INC-006; CP-S25, CP-S29 y CP-S10 tras corregir INC-010, INC-011 e INC-012; CP-S26 tras corregir INC-013).
 
 Correspondencia con la **línea base del avance 1** (CA01 – CA24): CP-A01 – CP-A30, CP-U01 – CP-U09 y CP-S01 – CP-S21
-cubren CA01 – CA08; los casos del tercer incremento (CP-A31 – CP-A50, CP-U10 – CP-U15 y CP-S22 – CP-S34, del
+cubren CA01 – CA08; los casos del tercer incremento (CP-A31 – CP-A51, CP-U10 – CP-U15 y CP-S22 – CP-S34, del
 2026-11-18) cubren el periodo lectivo de CA05 y CA09 – CA24 (HU08 – HU12). El detalle bidireccional está en la
 [Matriz de trazabilidad](../02-Requisitos/Matriz-de-trazabilidad.md), sección 2.
 
@@ -932,6 +932,24 @@ cubren CA01 – CA08; los casos del tercer incremento (CP-A31 – CP-A50, CP-U10
 | Evidencia | `evidencias/EV_pytest_ejecucion-7_20261118.txt` · artefacto `reportes-backend` de CI (PR #12) |
 | Responsable | Samuel (revisión pendiente de Luis) |
 | Fecha | 2026-11-18 |
+
+### CP-A51 — Dos escrituras simultáneas en SQLite no fallan con «database is locked»
+
+| Campo | Valor |
+|---|---|
+| Historia / escenario | HU09-E2 · INC-013 |
+| Criterio de la línea base (avance 1) | CA13 |
+| Objetivo | Dos escrituras simultáneas en SQLite no fallan con «database is locked» |
+| Precondiciones | Archivo SQLite temporal con la configuración del proyecto. Base de datos de prueba vacía; datos creados por las fixtures de `tests/conftest.py` |
+| Datos de prueba | Una transacción que lee y luego escribe (como el traslado) y otra que escribe y confirma (como el guardado de la sesión) |
+| Pasos | Ejecutar ambas transacciones en hilos distintos; repetir con transacciones diferidas como control |
+| Resultado esperado | Con la configuración del proyecto (`IMMEDIATE`) ambas terminan sin error; con transacciones diferidas el control reproduce «database is locked» |
+| Resultado obtenido | Coincide con el esperado |
+| Estado | Aprobado |
+| Pruebas automatizadas | `test_inc_013_la_configuracion_del_proyecto_evita_el_bloqueo`<br>`test_inc_013_con_transacciones_diferidas_sqlite_rechaza_la_escritura`<br>`test_inc_013_sqlite_usa_transacciones_inmediatas` |
+| Evidencia | `evidencias/EV_INC-013_reprueba_20261203.txt` · artefacto `reportes-backend` de CI (PR #14) |
+| Responsable | Samuel (revisión pendiente de Luis) |
+| Fecha | 2026-12-03 |
 
 ## 2. Casos unitarios de interfaz (Vitest)
 
@@ -1888,3 +1906,4 @@ cubren CA01 – CA08; los casos del tercer incremento (CP-A31 – CP-A50, CP-U10
 | 1.0 | 2026-11-04 | Versión inicial: 44 casos para HU01 – HU07. |
 | 1.1 | 2026-11-05 | Anexo de correcciones del avance 1: cada caso indica su criterio CA01 – CA24 de la línea base. Nuevos CP-A26 – CP-A30, CP-U05 – CP-U09, CP-S16 – CP-S21 y CP-SEG01 – CP-SEG04 (seguridad, accesibilidad, robustez e INC-003 – INC-009). Sesión en cookie HttpOnly (INC-006). Evidencias de las ejecuciones EJ-14 – EJ-25. |
 | 1.2 | 2026-11-18 | Tercer incremento (HU05-E5, HU08 – HU12, ADLCDS-112 – 116): CP-A31 – CP-A50, CP-U10 – CP-U15 y CP-S22 – CP-S34; cubren CA09 – CA24. Reprueba de INC-010, INC-011 e INC-012. Ejecuciones EJ-26 – EJ-28. |
+| 1.3 | 2026-12-03 | CP-A51: reprueba de INC-013 (bloqueo de SQLite en el traslado, causa de la falla intermitente de CP-S26). Ejecuciones EJ-29 – EJ-31. |

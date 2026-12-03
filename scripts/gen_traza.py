@@ -60,7 +60,8 @@ ROWS = [
     ("N01, N05", "RF05", "HU08-E3", TEA, "CP-A34, CP-A35, CP-U11, CP-S24"),
     ("N06", "RF06", "HU09-E1", f"{GRP} · `academics/serializers.py` (`GroupSerializer`)", "CP-A36, CP-U12, CP-S25",
      "INC-010 · ADLCDS-124", "`a5fe124` (Crear grupo se habilita al cargar los niveles)", "EJ-27 CP-U12, CP-S25"),
-    ("N06", "RF06", "HU09-E2", f"{GRP} (`transfer`)", "CP-A37, CP-U12, CP-S26"),
+    ("N06", "RF06", "HU09-E2", f"{GRP} (`transfer`) · `config/settings.py` (`SQLITE_OPTIONS`)", "CP-A37, CP-A51, CP-U12, CP-S26",
+     "INC-013 · ADLCDS-127", "PR #14 (transacciones `IMMEDIATE` con SQLite)", "EJ-31 CP-A51, CP-S26 con `CI=1`"),
     ("N06", "RF06", "HU09-E3", f"{GRP} (`add_students`) · restricción `unique_student_group_per_period`", "CP-A38, CP-U12, CP-S25"),
     ("N06", "RF06", "HU09-E4", "`academics/serializers.py` (`GroupSerializer.validate`) · restricción `unique_group_code_per_period`", "CP-A39, CP-S25"),
     ("N07", "RF07", "HU10-E1", ATT, "CP-A41, CP-U13, CP-S29",
@@ -100,7 +101,7 @@ BASELINE = [
     ("CA10", "HU05", "RF05", "O3, O4", "R03", "HU08 · ADLCDS-112", "HU08-E3", "CP-A34, CP-A35, CP-U11, CP-S24", "Aprobado", "—"),
     ("CA11", "HU06", "RF06", "O3, O4", "R05", "HU09 · ADLCDS-113", "HU09-E1", "CP-A36, CP-U12, CP-S25", "Aprobado tras corregir INC-010", "INC-010"),
     ("CA12", "HU06", "RF06", "O3, O4", "R05", "HU09 · ADLCDS-113", "HU09-E4 (GAP-02 cerrada)", "CP-A39, CP-S25", "Aprobado", "—"),
-    ("CA13", "HU07", "RF06", "O3, O4", "R05", "HU09 · ADLCDS-113", "HU09-E1, HU09-E2", "CP-A36, CP-A37, CP-U12, CP-S26", "Aprobado", "—"),
+    ("CA13", "HU07", "RF06", "O3, O4", "R05", "HU09 · ADLCDS-113", "HU09-E1, HU09-E2", "CP-A36, CP-A37, CP-A51, CP-U12, CP-S26", "Aprobado tras corregir INC-013", "INC-013"),
     ("CA14", "HU07", "RF06", "O3, O4", "R03, R05", "HU09 · ADLCDS-113", "HU09-E3", "CP-A38, CP-U12, CP-S25", "Aprobado", "—"),
     ("CA15", "HU08", "RF06", "O3, O4", "R05", "HU09, HU10 · ADLCDS-113, 114", "HU09-E1, HU10-E1", "CP-A36, CP-A41, CP-S25, CP-S29", "Aprobado", "—"),
     ("CA16", "HU08", "RF06", "O3, O4", "R03", "HU10 · ADLCDS-114", "HU10-E5 (GAP-03 cerrada)", "CP-A40, CP-U12, CP-S27", "Aprobado", "—"),
@@ -128,6 +129,7 @@ DEFECTS = [
     ("INC-010", "ADLCDS-124", "CP-S25 sobre la versión compilada (EJ-26)", "HU09-E1", "HU09", "RF06", "CA11", "O4", "R05", "Corregido y reprobado"),
     ("INC-011", "ADLCDS-125", "CP-S29 con latencia (EJ-26)", "HU10-E1", "HU10", "RF07", "CA17", "O4", "R05", "Corregido y reprobado"),
     ("INC-012", "ADLCDS-126", "CP-S10 con latencia (EJ-27)", "HU02-E1", "HU02", "RF01", "CA01", "O4", "R03", "Corregido y reprobado"),
+    ("INC-013", "ADLCDS-127", "CP-S26 en CI del PR #12 y de `main` (EJ-29, EJ-30)", "HU09-E2", "HU09", "RF06", "CA13", "O4", "R05", "Corregido y reprobado; pendiente de integrar (PR #14)"),
 ]
 
 lines = ["""# Matriz de trazabilidad — Nexora
@@ -135,8 +137,8 @@ lines = ["""# Matriz de trazabilidad — Nexora
 | Campo | Valor |
 |---|---|
 | Referencia | Instrucciones del Proyecto Integrador, sección 19 · Anexo de correcciones del avance 1, sección 5 |
-| Versión | 1.2 |
-| Fecha | 2026-11-18 |
+| Versión | 1.3 |
+| Fecha | 2026-12-03 |
 | Fuentes | [Catálogo de requisitos](Catalogo-de-requisitos.md) · [Especificación de casos](../05-Pruebas/Especificacion-de-casos.md) · [Registro de ejecución](../05-Pruebas/Registro-de-ejecucion.md) · [Informes de incidente](../05-Pruebas/Informes-de-incidente.md) · Jira ADLCDS ([backlog exportado](../01-Planificacion/Backlog-Jira.md)) |
 
 Cadena del anexo: **objetivo SMART ↔ requisito RF ↔ historia / tarea ADLCDS ↔ riesgo ↔ caso de prueba ↔ defecto ↔
@@ -147,7 +149,7 @@ CA24 del avance 1 y la sección 3 recorre la cadena en sentido inverso, desde ca
 Los RF usan la numeración de la línea base del avance 1 (CC-11): RF01 acceso y permisos, RF02 configuración de la
 plataforma, RF03 datos institucionales, RF04 estudiantes, RF05 docentes, RF06 grupos, RF07 asistencia, RF08 reportes.
 Rutas de código relativas a `backend/` (Python) y `frontend/src/` (TypeScript). Resultados de la última ejecución
-(EJ-13 – EJ-28 y CI de los PR #1 – #12).
+(EJ-13 – EJ-31 y CI de los PR #1 – #12 y #14).
 
 ## 1. Incrementos implementados (HU01 – HU12)
 
@@ -197,7 +199,7 @@ lines.append("""
 ## 4. Historias pendientes
 
 Ninguna: HU08 – HU12 (ADLCDS-112 – 116) se implementaron y probaron en el tercer incremento (rama
-`feature/ADLCDS-112-docentes-grupos-asistencia-reportes`, PR #12), pendientes de revisión e integración en `main`.""")
+`feature/ADLCDS-112-docentes-grupos-asistencia-reportes`, PR #12), integrado en `main` el 2026-12-03.""")
 
 lines.append(f"""
 ## 5. Requisitos no funcionales, seguridad y accesibilidad
@@ -227,7 +229,7 @@ lines.append(f"""
 | Escenarios con prueba de sistema | {sum(1 for r in ROWS if "CP-S" in r[4])} |
 | Criterios de la línea base (CA01 – CA24) aprobados | {approved} de 24 ({approved * 100 // 24} %); {partial} parciales |
 | Criterios de la línea base con escenario en el catálogo | 24 de 24 (GAP-01 – GAP-04 cerradas) |
-| Defectos trazados a su escenario o requisito, corrección y reprueba | 12 de 12 |
+| Defectos trazados a su escenario o requisito, corrección y reprueba | 13 de 13 |
 """)
 OUT.write_text("\n".join(lines), encoding="utf-8")
 print("ok", len(ROWS), approved, partial)

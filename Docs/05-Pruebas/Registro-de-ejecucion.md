@@ -3,8 +3,8 @@
 | Campo | Valor |
 |---|---|
 | Norma | ISO/IEC/IEEE 29119-3, "Test Execution Log" |
-| Versión | 1.2 |
-| Fecha | 2026-11-18 |
+| Versión | 1.3 |
+| Fecha | 2026-12-03 |
 | Casos | [Especificación de casos](Especificacion-de-casos.md) |
 
 Cada ejecución registra cuándo, dónde y sobre qué versión se probó, el resultado y la evidencia (anexo del avance 1,
@@ -44,8 +44,12 @@ defectos del producto).
 | EJ-26 | 2026-11-18 | Tercer incremento (HU05-E5, HU08 – HU12): pytest, Vitest y Playwright en desarrollo, sobre la versión compilada y con latencia | Local, Windows, Python 3.13, SQLite, Chromium; `vite preview`; `NEXORA_LATENCIA_MAX_MS=700` | `0766d60`, `67f59b4` | 110 + 47 + 64 + 32 + 64 | 110 + 47 + 64 + 31 + 58 | 3 de producto (4 sin ejecutar por el modo en serie) | **Fallas de producto**: CP-S25 sobre la versión compilada → **INC-010**; CP-S29 con latencia en computadora y teléfono → **INC-011** (la asistencia se guardó con fecha 2026-11-18 en lugar de 2026-11-02). **Fallas del script** en la primera corrida en desarrollo (56/64): texto oculto en teléfono (CP-S23), selector ambiguo "Listado" (CP-S25, CP-S28), celdas sin rol en el modo tarjeta (CP-S27) y un grupo asumido como único (CP-S29); se corrigieron los selectores y CP-S25 deja al docente solo en 4-A | Salida de consola; `evidencias/EV_INC-010-011_falla_20261118.txt` reproduce ambas fallas con Vitest |
 | EJ-27 | 2026-11-18 | Corrección de INC-010, INC-011 e INC-012 y regresión completa | Local, igual que EJ-26 | `a5fe124` → `be47f1c` | 111 + 50 + 68 + 68 + 68 | 111 + 50 + 68 + 68 + 68 | 0 en la ejecución final | Con `a5fe124`, la suite con latencia falló 2 de 64: CP-S10 en teléfono → **INC-012** (la respuesta tardía del cierre borraba la sesión siguiente) y CP-S26 en computadora (no reproducida en 33 ejecuciones más; ver Informes de incidente). CP-U12, CP-U13, CP-U15, CP-A50 y CP-S33 fallan sin su corrección y pasan con ella; CP-S34 no discrimina. Ejecución final sobre `be47f1c`: pytest 111/111 (1015/1068 (95 %)), Vitest 50/50 (627/717 (87,44 %)), Playwright 68/68 en desarrollo con `CI=1`, 68/68 compilada y 68/68 con latencia, sin reintentos. Una corrida anterior con latencia no se cuenta: un `git stash` usado para la evidencia de falla cambió el código durante la ejecución (falla del procedimiento) | `EV_pytest_ejecucion-7_20261118.txt` · `EV_vitest_ejecucion-4_20261118.txt` · `EV_INC-010-011_reprueba_20261118.txt` · `EV_INC-012_*_20261118.txt` · `EV_playwright_latencia-3_20261118.txt` · `EV_playwright_compilada-2_20261118.txt` · `EV_playwright_ejecucion-5_20261118.txt` · capturas `e2e/EV_CP-S*_20261118.png` · informes `accesibilidad/axe_*` |
 | EJ-28 | 2026-11-18 | Regresión completa en CI del PR #12 | GitHub Actions, PostgreSQL 16 | `be47f1c` | 161 + 68 + 34 | 161 + 68 + 34 | 0 | En verde: pytest 111/111 con PostgreSQL, Vitest 50/50, Playwright 68/68 y 34/34 sobre la versión compilada, sin intermitentes (`failOnFlakyTests`) | [Ejecución 44441650355](https://github.com/S4muel-R/Nexora/actions/runs/44441650355) |
+| EJ-29 | 2026-12-03 | CI del PR #12 tras incorporar `main` (`git merge -s ours`, contenido sin cambios) | GitHub Actions, PostgreSQL 16 (API) · SQLite (sistema) | `ba350ad` | 161 + 68 + 34 (×2) | 1.ª: todas · 2.ª: 161 + 67 + 34 | 0 · 1 intermitente | Dos ejecuciones del mismo commit: [47007555086](https://github.com/S4muel-R/Nexora/actions/runs/47007555086) en verde y [47007555270](https://github.com/S4muel-R/Nexora/actions/runs/47007555270) en rojo: CP-S26 en teléfono falló y pasó al reintentar (`failOnFlakyTests`); el registro del servidor muestra «database is locked» en el traslado → **INC-013**. El PR se integró con esa ejecución en rojo | [Ejecución 47007555270](https://github.com/S4muel-R/Nexora/actions/runs/47007555270) |
+| EJ-30 | 2026-12-03 | CI de `main` tras integrar el PR #12 | GitHub Actions, igual que EJ-29 | `34772bf` | 161 + 68 + 34 | 161 + 67 + 34 | 1 intermitente | Misma falla de CP-S26 en teléfono y el mismo error del servidor (INC-013); `main` queda en rojo. Localmente sobre `34772bf`: pytest 111/111, ruff y `makemigrations --check` sin hallazgos, Vitest 50/50, `vite build` correcto | [Ejecución 47224095320](https://github.com/S4muel-R/Nexora/actions/runs/47224095320) · `evidencias/EV_INC-013_ci-main_20261203.txt` |
+| EJ-31 | 2026-12-03 | Corrección de INC-013 y regresión | Local, Windows 11, Python 3.13, SQLite 3.50.4, Chromium (Playwright 1.64.1), `CI=1` | rama `fix/ADLCDS-127-sqlite-bloqueo` | 114 + 68 | 114 + 68 | 0 | pytest 114/114 (cobertura 95 %) y ruff sin hallazgos; CP-A51 discrimina: el control con transacciones diferidas reproduce el bloqueo y sin la corrección la prueba de la configuración falla. Playwright 68/68 con `CI=1`, sin reintentos ni «database is locked» en el registro del servidor. Estrés del traslado: 47 de 200 con error sobre `main`, 0 de 200 y 0 de 500 con la corrección | `evidencias/EV_INC-013_estres_20261203.txt` · `EV_INC-013_reprueba_20261203.txt` · `EV_INC-013_reprueba-e2e_20261203.txt` |
+| EJ-32 | 2026-12-03 | Regresión completa en CI del PR #14 (INC-013) | GitHub Actions, PostgreSQL 16 (API) · SQLite (sistema) | `f7b3a3c` | 164 + 68 + 34 | 163 + 68 + 34 | 0 | En verde, sin reintentos ni «database is locked»: pytest 113 aprobadas y 1 omitida (la comprobación de `IMMEDIATE` solo aplica con SQLite; las dos pruebas de concurrencia de CP-A51 sí corren), Vitest 50/50, Playwright 68/68 y 34/34 sobre la versión compilada. Las ejecuciones de `1dbdd3e` – `0b713c6` del mismo PR también en verde | [Ejecución 47227345605](https://github.com/S4muel-R/Nexora/actions/runs/47227345605) |
 
-## 2. Detalle de EJ-11, EJ-17 – EJ-20, EJ-23, EJ-25 y EJ-28 (GitHub Actions)
+## 2. Detalle de EJ-11, EJ-17 – EJ-20, EJ-23, EJ-25, EJ-28 – EJ-30 y EJ-32 (GitHub Actions)
 
 Cada PR ejecuta el flujo `.github/workflows/ci.yml` (desde `f4e6a01` también en los PR encadenados). Los artefactos
 `reportes-backend` (cobertura y JUnit), `reportes-frontend` y `evidencias-e2e` (informe HTML de Playwright y capturas)
@@ -70,6 +74,9 @@ quedan en cada ejecución.
 | #11 | ídem | `ff429da`, `ae91c0d` (documentación) | [42153460203](https://github.com/S4muel-R/Nexora/actions/runs/42153460203) · [42153547160](https://github.com/S4muel-R/Nexora/actions/runs/42153547160) | 63/63 | 16/16 | 42/42 | Verde |
 | #11 | ídem | `61c4593` | [42159260303](https://github.com/S4muel-R/Nexora/actions/runs/42159260303) | 69/69 · 95 % · `pip-audit` 0 | 28/28 · `npm audit` 0 altos | 42/42 + 21/21 compilada | Verde |
 | [#12](https://github.com/S4muel-R/Nexora/pull/12) | `feature/ADLCDS-112-docentes-grupos-asistencia-reportes` | `be47f1c` | [44441650355](https://github.com/S4muel-R/Nexora/actions/runs/44441650355) | 111/111 · `pip-audit` 0 | 50/50 · `npm audit` 0 altos | 68/68 + 34/34 compilada | Verde |
+| #12 | ídem | `ba350ad` (incorpora `main`) | [47007555086](https://github.com/S4muel-R/Nexora/actions/runs/47007555086) · [47007555270](https://github.com/S4muel-R/Nexora/actions/runs/47007555270) | 111/111 | 50/50 | 68/68 · 67 + **1 intermitente** (CP-S26) | Verde · **Rojo** (INC-013) |
+| `main` | — | `34772bf` (integración del PR #12) | [47224095320](https://github.com/S4muel-R/Nexora/actions/runs/47224095320) | 111/111 | 50/50 | 67 + **1 intermitente** (CP-S26) | **Rojo** (INC-013) |
+| [#14](https://github.com/S4muel-R/Nexora/pull/14) | `fix/ADLCDS-127-sqlite-bloqueo` | `f7b3a3c` | [47227345605](https://github.com/S4muel-R/Nexora/actions/runs/47227345605) | 113/113 + 1 omitida | 50/50 | 68/68 + 34/34 compilada, sin intermitentes | Verde |
 
 Las diferencias de SQLite a PostgreSQL que preocupaban en el plan (unicidad sin distinguir mayúsculas, restricciones)
 no produjeron fallas: las mismas pruebas pasan en ambos motores.
@@ -89,10 +96,10 @@ no produjeron fallas: las mismas pruebas pasan en ambos motores.
 
 | Ejecución final por nivel | Ejecutadas | Aprobadas | % |
 |---|---|---|---|
-| API e integración (EJ-27, CI EJ-28) | 111 | 111 | 100 % |
-| Unitarias de interfaz (EJ-27, CI EJ-28) | 50 | 50 | 100 % |
-| Sistema, incluida accesibilidad (EJ-27, CI EJ-28) | 68 | 68 | 100 % |
-| **Total automatizadas** | **229** | **229** | **100 %** |
+| API e integración (EJ-31) | 114 | 114 | 100 % |
+| Unitarias de interfaz (EJ-30, sin cambios en EJ-31) | 50 | 50 | 100 % |
+| Sistema, incluida accesibilidad (EJ-31, `CI=1`) | 68 | 68 | 100 % |
+| **Total automatizadas** | **232** | **232** | **100 %** |
 | Sistema sobre la versión compilada (EJ-27) | 68 | 68 | 100 % |
 | Robustez con latencia (EJ-27) | 68 | 68 | 100 % |
 | Revisiones de seguridad (CP-SEG01 – CP-SEG04) | 4 | 4 | 100 % (CP-SEG04 tras INC-006) |
