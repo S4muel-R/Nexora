@@ -1,0 +1,14 @@
+INC-013 - reprueba (2026-12-03), rama fix/ADLCDS-127-sqlite-bloqueo sobre 34772bf
+
+## Prueba de regresion CP-A51
+tests/test_sqlite_concurrencia.py::test_inc_013_con_transacciones_diferidas_sqlite_rechaza_la_escritura PASSED [ 33%]
+tests/test_sqlite_concurrencia.py::test_inc_013_la_configuracion_del_proyecto_evita_el_bloqueo PASSED [ 66%]
+tests/test_sqlite_concurrencia.py::test_inc_013_sqlite_usa_transacciones_inmediatas PASSED [100%]
+============================== 3 passed in 0.80s ==============================
+
+## Suite completa de la API (pytest)
+TOTAL                                    1071     53    95%
+114 passed in 7.71s
+
+## Analisis estatico
+All checks passed!

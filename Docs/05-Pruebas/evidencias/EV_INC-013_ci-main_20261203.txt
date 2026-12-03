@@ -1,0 +1,14 @@
+  ✓  21 [computadora] › e2e/docentes-grupos.spec.ts:126:3 › HU05-E5, HU08 y HU09 Periodo, docentes y grupos › CP-S26 HU09-E2 trasladar un estudiante entre 4-A y 4-B (1.1s)
+[WebServer] sqlite3.OperationalError: database is locked
+[WebServer] django.db.utils.OperationalError: database is locked
+[WebServer] Internal Server Error: /api/v1/groups/1/transfer/
+[WebServer] Internal Server Error: /api/v1/groups/1/transfer/
+  ✘  55 [telefono] › e2e/docentes-grupos.spec.ts:126:3 › HU05-E5, HU08 y HU09 Periodo, docentes y grupos › CP-S26 HU09-E2 trasladar un estudiante entre 4-A y 4-B (5.9s)
+  ✓  56 [telefono] › e2e/docentes-grupos.spec.ts:126:3 › HU05-E5, HU08 y HU09 Periodo, docentes y grupos › CP-S26 HU09-E2 trasladar un estudiante entre 4-A y 4-B (retry #1) (1.3s)
+  1) [telefono] › e2e/docentes-grupos.spec.ts:126:3 › HU05-E5, HU08 y HU09 Periodo, docentes y grupos › CP-S26 HU09-E2 trasladar un estudiante entre 4-A y 4-B 
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Diego Rodríguez Leiva fue trasladado a 4-B."
+    Error: element(s) not found
+  1 flaky
+    [telefono] › e2e/docentes-grupos.spec.ts:126:3 › HU05-E5, HU08 y HU09 Periodo, docentes y grupos › CP-S26 HU09-E2 trasladar un estudiante entre 4-A y 4-B 
+  67 passed (2.0m)

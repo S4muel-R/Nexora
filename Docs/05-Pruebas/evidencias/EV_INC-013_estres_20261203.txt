@@ -1,0 +1,5 @@
+INC-013 - prueba de estres del traslado (2026-12-03). Script: EV_INC-013_estres-traslado.py
+Escenario: admin@robles.test; N traslados de un estudiante entre 4-A y 4-B mientras 3 hilos consultan GET /groups/ con la misma sesion. API: runserver con config.settings_test y SQLite.
+[antes-main] commit 34772bf (worktree de `main`, sin la correccion): transfers=200 transfer_500=47 get_500=0; lineas 'database is locked' en el registro del servidor: 94
+[con-correccion] commit 34772bf + correccion de config/settings.py (rama fix/ADLCDS-127-sqlite-bloqueo): transfers=200 transfer_500=0 get_500=0; lineas 'database is locked' en el registro del servidor: 0
+[con-correccion-500] commit 34772bf + correccion de config/settings.py (rama fix/ADLCDS-127-sqlite-bloqueo): transfers=500 transfer_500=0 get_500=0; lineas 'database is locked' en el registro del servidor: 0

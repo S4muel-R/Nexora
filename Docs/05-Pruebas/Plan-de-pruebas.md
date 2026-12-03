@@ -4,8 +4,8 @@
 |---|---|
 | Código | S2-04 |
 | Responsable | Wilberth |
-| Versión | 1.1 |
-| Fecha | 2026-11-05 |
+| Versión | 1.2 |
+| Fecha | 2026-12-03 |
 | Norma | ISO/IEC/IEEE 29119-3, "Test Plan" (estructura) · ISO/IEC/IEEE 29119-2 (proceso) |
 | Criterio de entrega | Plan de pruebas y 3 instituciones ficticias definidas |
 | Relacionados | [Especificación de casos](Especificacion-de-casos.md) · [Registro de ejecución](Registro-de-ejecucion.md) · [Informes de incidente](Informes-de-incidente.md) · [Informe de estado](Informe-de-estado.md) |
@@ -127,7 +127,9 @@ Pull Request que referencia la clave de Jira e incluye una prueba de regresión.
 
 **Pruebas intermitentes.** Una prueba que falla y pasa al reintentar se trata como posible defecto, no como ruido:
 se reproduce con respuestas retrasadas o latencia, se registra como incidente si la causa está en el producto y se
-corrige el script si está en la prueba. Así se encontraron INC-004, INC-007 e INC-008.
+corrige el script si está en la prueba. Antes de proponer una causa se revisa también el registro del servidor de esa
+ejecución (líneas `[WebServer]` de Playwright) y se adjunta como evidencia (ACR-06). Así se encontraron INC-004,
+INC-007, INC-008 e INC-013.
 
 **Reaperturas.** Si la reprueba bajo otra condición (latencia, otro dispositivo) vuelve a fallar, el incidente se
 reabre en Jira con un comentario y se registra una segunda corrección (INC-004).
@@ -155,3 +157,4 @@ reabre en Jira con un comentario y se registra una segunda corrección (INC-004)
 |---|---|---|
 | 1.0 | 2026-11-04 | Versión inicial. |
 | 1.1 | 2026-11-05 | Niveles de robustez, seguridad estática y accesibilidad; ambiente con latencia; criterios de salida sobre pruebas intermitentes y dependencias; políticas de pruebas intermitentes y reaperturas; se precisa la severidad Crítica ("de forma sostenida") y Media (riesgo que requiere otra condición) para clasificar INC-003 – INC-009. |
+| 1.2 | 2026-12-03 | Política de pruebas intermitentes: revisar y adjuntar el registro del servidor antes de proponer una causa (ACR-06, INC-013). |

@@ -4,9 +4,9 @@
 |---|---|
 | Norma | ISO/IEC/IEEE 29119-3, "Incident Report" · clasificación por ISO/IEC 25010:2023 |
 | Referencia | Instrucciones del Proyecto Integrador, sección 16 · Anexo de correcciones del avance 1, secciones 7 y 9 |
-| Versión | 1.2 |
-| Fecha | 2026-11-18 |
-| Fuente oficial | Jira ADLCDS, tipo *Bug* (ADLCDS-103, 104, 117 – 126) |
+| Versión | 1.3 |
+| Fecha | 2026-12-03 |
+| Fuente oficial | Jira ADLCDS, tipo *Bug* (ADLCDS-103, 104, 117 – 127) |
 
 Ciclo de vida: **Detección → Registro → Clasificación → Análisis → Asignación → Corrección → Reprueba → Cierre**.
 En Jira: *Por hacer* (registrado y asignado) → *En curso* (en corrección o corregido pendiente de integración) →
@@ -21,18 +21,19 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 
 | ID | Jira | Título | Módulo | Severidad | Prioridad | ISO/IEC 25010 | Detección | Estado |
 |---|---|---|---|---|---|---|---|---|
-| INC-001 | [ADLCDS-103](https://proyectosulacit.atlassian.net/browse/ADLCDS-103) | Estudiante registrado queda inactivo con datos de formulario | API de estudiantes | Alta | Alta | Adecuación funcional | Prueba automatizada de API (EJ-01) y CI de PR #4 | Corregido y reprobado · pendiente de integrar |
-| INC-002 | [ADLCDS-104](https://proyectosulacit.atlassian.net/browse/ADLCDS-104) | Mensaje técnico al dejar vacía la fecha de nacimiento | Estudiantes (interfaz y API) | Baja | Media | Capacidad de interacción | Prueba exploratoria (EJ-06) | Corregido y reprobado · pendiente de integrar |
-| INC-003 | [ADLCDS-118](https://proyectosulacit.atlassian.net/browse/ADLCDS-118) | Sin configuración HTTPS para un ambiente publicado | Configuración del backend | Media | Media | Seguridad | `manage.py check --deploy` (EJ-16) | Corregido y reprobado · pendiente de integrar |
-| INC-004 | [ADLCDS-119](https://proyectosulacit.atlassian.net/browse/ADLCDS-119) | El formulario de estudiante se puede usar antes de cargar los niveles (reabierto una vez) | Estudiantes (interfaz) | Media | Alta | Adecuación funcional | CI de PR #9 (intermitente) y #10 (EJ-11); reabierto en EJ-21 | Corregido y reprobado · pendiente de integrar |
-| INC-005 | [ADLCDS-120](https://proyectosulacit.atlassian.net/browse/ADLCDS-120) | Dependencias de desarrollo con avisos de seguridad críticos | Frontend (herramientas) | Media | Media | Seguridad | `npm audit` (EJ-15) | Corregido · 7 avisos moderados aceptados |
-| INC-006 | [ADLCDS-121](https://proyectosulacit.atlassian.net/browse/ADLCDS-121) | La sesión usa un token en `localStorage` en lugar de cookie HttpOnly con CSRF | Autenticación (interfaz y API) | Media | Alta | Seguridad | Revisión de código contra el avance 1 (CP-SEG04, EJ-15) | Corregido y reprobado · pendiente de integrar |
-| INC-007 | [ADLCDS-117](https://proyectosulacit.atlassian.net/browse/ADLCDS-117) | Una sesión anterior inválida impide o cierra el nuevo inicio de sesión | Autenticación (interfaz y API) | Alta | Alta | Fiabilidad · Seguridad | CI de PR #11 (intermitente, EJ-17) | Corregido y reprobado · pendiente de integrar |
-| INC-008 | [ADLCDS-123](https://proyectosulacit.atlassian.net/browse/ADLCDS-123) | Una carga repetida de Mi institución sobrescribe lo que se está escribiendo | Mi institución (interfaz) | Baja | Media | Adecuación funcional | CI de PR #11 con `failOnFlakyTests` (EJ-20) | Corregido y reprobado · pendiente de integrar |
-| INC-009 | [ADLCDS-122](https://proyectosulacit.atlassian.net/browse/ADLCDS-122) | Cerrar sesión y recargar enseguida restaura la sesión | Autenticación (interfaz) | Alta | Alta | Seguridad | Suite con API lenta (EJ-21) | Corregido y reprobado · pendiente de integrar |
-| INC-010 | [ADLCDS-124](https://proyectosulacit.atlassian.net/browse/ADLCDS-124) | Crear grupo se habilita antes de cargar los niveles y el nivel queda vacío | Grupos (interfaz) | Media | Media | Adecuación funcional | Suite de sistema sobre la versión compilada (EJ-26) | Corregido y reprobado · pendiente de integrar |
-| INC-011 | [ADLCDS-125](https://proyectosulacit.atlassian.net/browse/ADLCDS-125) | Una respuesta tardía de otra fecha reemplaza la lista de asistencia y se guarda en la fecha equivocada | Asistencia (interfaz) | Alta | Alta | Adecuación funcional · Fiabilidad | Suite con API lenta (EJ-26) | Corregido y reprobado · pendiente de integrar |
-| INC-012 | [ADLCDS-126](https://proyectosulacit.atlassian.net/browse/ADLCDS-126) | Un cierre de sesión que responde tarde borra la sesión iniciada después | Autenticación (interfaz y API) | Alta | Alta | Fiabilidad | Suite con API lenta (EJ-27) | Corregido y reprobado · pendiente de integrar |
+| INC-001 | [ADLCDS-103](https://proyectosulacit.atlassian.net/browse/ADLCDS-103) | Estudiante registrado queda inactivo con datos de formulario | API de estudiantes | Alta | Alta | Adecuación funcional | Prueba automatizada de API (EJ-01) y CI de PR #4 | Corregido, reprobado e integrado en `main` |
+| INC-002 | [ADLCDS-104](https://proyectosulacit.atlassian.net/browse/ADLCDS-104) | Mensaje técnico al dejar vacía la fecha de nacimiento | Estudiantes (interfaz y API) | Baja | Media | Capacidad de interacción | Prueba exploratoria (EJ-06) | Corregido, reprobado e integrado en `main` |
+| INC-003 | [ADLCDS-118](https://proyectosulacit.atlassian.net/browse/ADLCDS-118) | Sin configuración HTTPS para un ambiente publicado | Configuración del backend | Media | Media | Seguridad | `manage.py check --deploy` (EJ-16) | Corregido, reprobado e integrado en `main` |
+| INC-004 | [ADLCDS-119](https://proyectosulacit.atlassian.net/browse/ADLCDS-119) | El formulario de estudiante se puede usar antes de cargar los niveles (reabierto una vez) | Estudiantes (interfaz) | Media | Alta | Adecuación funcional | CI de PR #9 (intermitente) y #10 (EJ-11); reabierto en EJ-21 | Corregido, reprobado e integrado en `main` |
+| INC-005 | [ADLCDS-120](https://proyectosulacit.atlassian.net/browse/ADLCDS-120) | Dependencias de desarrollo con avisos de seguridad críticos | Frontend (herramientas) | Media | Media | Seguridad | `npm audit` (EJ-15) | Corregido e integrado · 7 avisos moderados aceptados |
+| INC-006 | [ADLCDS-121](https://proyectosulacit.atlassian.net/browse/ADLCDS-121) | La sesión usa un token en `localStorage` en lugar de cookie HttpOnly con CSRF | Autenticación (interfaz y API) | Media | Alta | Seguridad | Revisión de código contra el avance 1 (CP-SEG04, EJ-15) | Corregido, reprobado e integrado en `main` |
+| INC-007 | [ADLCDS-117](https://proyectosulacit.atlassian.net/browse/ADLCDS-117) | Una sesión anterior inválida impide o cierra el nuevo inicio de sesión | Autenticación (interfaz y API) | Alta | Alta | Fiabilidad · Seguridad | CI de PR #11 (intermitente, EJ-17) | Corregido, reprobado e integrado en `main` |
+| INC-008 | [ADLCDS-123](https://proyectosulacit.atlassian.net/browse/ADLCDS-123) | Una carga repetida de Mi institución sobrescribe lo que se está escribiendo | Mi institución (interfaz) | Baja | Media | Adecuación funcional | CI de PR #11 con `failOnFlakyTests` (EJ-20) | Corregido, reprobado e integrado en `main` |
+| INC-009 | [ADLCDS-122](https://proyectosulacit.atlassian.net/browse/ADLCDS-122) | Cerrar sesión y recargar enseguida restaura la sesión | Autenticación (interfaz) | Alta | Alta | Seguridad | Suite con API lenta (EJ-21) | Corregido, reprobado e integrado en `main` |
+| INC-010 | [ADLCDS-124](https://proyectosulacit.atlassian.net/browse/ADLCDS-124) | Crear grupo se habilita antes de cargar los niveles y el nivel queda vacío | Grupos (interfaz) | Media | Media | Adecuación funcional | Suite de sistema sobre la versión compilada (EJ-26) | Corregido, reprobado e integrado en `main` |
+| INC-011 | [ADLCDS-125](https://proyectosulacit.atlassian.net/browse/ADLCDS-125) | Una respuesta tardía de otra fecha reemplaza la lista de asistencia y se guarda en la fecha equivocada | Asistencia (interfaz) | Alta | Alta | Adecuación funcional · Fiabilidad | Suite con API lenta (EJ-26) | Corregido, reprobado e integrado en `main` |
+| INC-012 | [ADLCDS-126](https://proyectosulacit.atlassian.net/browse/ADLCDS-126) | Un cierre de sesión que responde tarde borra la sesión iniciada después | Autenticación (interfaz y API) | Alta | Alta | Fiabilidad | Suite con API lenta (EJ-27) | Corregido, reprobado e integrado en `main` |
+| INC-013 | [ADLCDS-127](https://proyectosulacit.atlassian.net/browse/ADLCDS-127) | El traslado de un estudiante falla con «database is locked» si hay peticiones simultáneas (SQLite) | Configuración de la base de datos (API) | Media | Alta | Fiabilidad | CI del PR #12 (`ba350ad`, EJ-29) y de `main` (EJ-30); causa de la falla intermitente de CP-S26 en EJ-27 | Corregido y reprobado · pendiente de integrar (PR #13) |
 
 ---
 
@@ -277,7 +278,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | El botón se habilita cuando terminan de cargar los niveles, y el único nivel se preselecciona aunque llegue después de abrir el formulario. Commit `a5fe124`. |
 | Resultado de reprueba | CP-U12 falla sin la corrección y pasa con ella; Vitest 49/49 (50/50 con INC-012). CP-S25 aprobado en desarrollo, versión compilada y con latencia (EJ-27). |
 | Evidencia | `evidencias/EV_INC-010-011_falla_20261118.txt` · `EV_INC-010-011_reprueba_20261118.txt` · `e2e/EV_CP-S25_*` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #12. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #12 (`34772bf`). |
 
 ---
 
@@ -301,7 +302,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | Solo la respuesta de la última consulta actualiza la lista; además, Guardar no envía una lista que no corresponda al grupo y la fecha seleccionados. Commit `a5fe124`. |
 | Resultado de reprueba | CP-U13 falla sin la corrección y pasa con ella; Vitest 49/49. CP-S29 – CP-S31 con latencia en computadora y teléfono (EJ-27). |
 | Evidencia | `evidencias/EV_INC-010-011_falla_20261118.txt` · `EV_INC-010-011_reprueba_20261118.txt` · `EV_playwright_latencia-3_20261118.txt` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #12. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #12 (`34772bf`). |
 
 ---
 
@@ -325,15 +326,39 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | Dos capas, commit `be47f1c`. Interfaz: el inicio de sesión espera (máximo 10 s) a que termine el cierre en curso, o completa un cierre pendiente, antes de enviar las credenciales. API: la respuesta del cierre ya no envía la cookie de sesión vacía (`core/middleware.py`); la sesión se elimina en el servidor, de modo que la cookie que queda en el navegador ya no sirve (HU02-E3, CP-A06). La segunda capa cubre el caso en que la página se recarga mientras la petición de cierre (`keepalive`) sigue en curso. |
 | Resultado de reprueba | CP-A50 falla sin el cambio de la API; CP-U15 y CP-S33 fallan sin el cambio de la interfaz; con ambos pasan. CP-S34 (ingreso tras recargar) pasa también sin las correcciones: Playwright no mantiene la petición retrasada después de navegar, así que ese caso lo cubre solo CP-A50. Suites completas con latencia, compilada y en desarrollo (EJ-27). |
 | Evidencia | `evidencias/EV_INC-012_falla_20261118.txt` (Vitest) · `EV_INC-012_falla-api_20261118.txt` · `EV_INC-012_falla-e2e_20261118.txt` · `EV_INC-012_falla-e2e-solo-interfaz_20261118.txt` · `EV_INC-012_reprueba_20261118.txt` · `EV_INC-012_reprueba-e2e_20261118.txt` · `EV_playwright_latencia-3_20261118.txt` · `e2e/EV_CP-S33_*`, `EV_CP-S34_*` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #12. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #12 (`34772bf`). |
+
+---
+
+## INC-013 — El traslado de un estudiante falla con «database is locked» cuando hay peticiones simultáneas
+
+| Campo | Valor |
+|---|---|
+| Identificador | INC-013 · Jira [ADLCDS-127](https://proyectosulacit.atlassian.net/browse/ADLCDS-127) |
+| Descripción | Con SQLite, `POST /groups/<id>/transfer/` responde 500 (`sqlite3.OperationalError: database is locked`) si otra petición de la misma persona escribe en la base mientras el traslado está en curso. La interfaz no muestra el mensaje de traslado y el estudiante no cambia de grupo. |
+| Módulo afectado | Backend · `config/settings.py` (`DATABASES`) · `academics/views.py` (`GroupViewSet.transfer`) |
+| Historia / escenario | HU09-E2 · RF06 · CA13 |
+| Caso de prueba | CP-S26 (detección); CP-A51 y CP-S26 (reprueba) |
+| Característica ISO/IEC 25010 | Fiabilidad → tolerancia a fallos · Adecuación funcional |
+| Ambiente | GitHub Actions, CI de `main` tras integrar el PR #12, ejecución [47224095320](https://github.com/S4muel-R/Nexora/actions/runs/47224095320) (EJ-30), y antes en una de las dos ejecuciones del PR #12 sobre `ba350ad` ([47007555270](https://github.com/S4muel-R/Nexora/actions/runs/47007555270), EJ-29), que se integró con esa ejecución en rojo: la API de las pruebas de sistema usa SQLite. CP-S26 falló en teléfono y pasó al reintentar; `failOnFlakyTests` dejó el CI en rojo. Es la misma falla intermitente de CP-S26 que quedó sin causa en EJ-27. |
+| Pasos para reproducir | 1. Ingresar como `admin@robles.test`. 2. Enviar traslados de un estudiante entre 4-A y 4-B mientras otros 3 hilos consultan `GET /groups/` con la misma sesión (`evidencias/EV_INC-013_estres-traslado.py`). |
+| Resultado esperado | Todos los traslados responden 200. |
+| Resultado obtenido | Sobre `main` (`34772bf`): 47 de 200 traslados respondieron 500, con 94 líneas «database is locked» en el registro del servidor (en una primera corrida exploratoria, 59 de 200). |
+| Severidad / prioridad | Media / Alta — el traslado falla de forma intermitente con un error 500; ocurre con SQLite (desarrollo y pruebas de sistema), no con PostgreSQL, pero deja el CI en rojo. |
+| Responsable | Samuel · revisión: pendiente Luis |
+| Análisis | `SESSION_SAVE_EVERY_REQUEST = True` (renovar la sesión en cada petición, OWASP ASVS V3) hace que toda petición escriba en la base. El traslado corre en `transaction.atomic`, que en SQLite abre una transacción diferida: lee y luego escribe. Si otra conexión escribe y espera para confirmar en ese intervalo, SQLite detecta un bloqueo mutuo y rechaza la escritura de inmediato, sin usar el tiempo de espera. En EJ-27 se supuso un problema de la interfaz (mismo patrón que INC-011); el registro del servidor del CI mostró que la falla era de la API. Ver ACR-06. |
+| Corrección | Con SQLite, las transacciones se abren en modo `IMMEDIATE` (toman el bloqueo de escritura al iniciar y esperan su turno hasta 20 s): `SQLITE_OPTIONS` en `config/settings.py`. PostgreSQL no cambia. |
+| Resultado de reprueba | CP-A51 reproduce el bloqueo mutuo de forma determinista con transacciones diferidas (control) y pasa con la configuración del proyecto; pytest 114/114. Prueba de estrés: 0 de 200 y 0 de 500 traslados con error. Suite de sistema completa con `CI=1` (EJ-31). |
+| Evidencia | `evidencias/EV_INC-013_ci-main_20261203.txt` · `EV_INC-013_estres_20261203.txt` · `EV_INC-013_estres-traslado.py` · `EV_INC-013_reprueba_20261203.txt` |
+| Estado | Corregido y reprobado; se cierra al integrar el PR #13. |
 
 ---
 
 ## Fallas intermitentes sin causa confirmada
 
-| Ejecución | Caso | Observación | Seguimiento |
-|---|---|---|---|
-| EJ-27 (primera corrida con latencia) | CP-S26 en computadora | El mensaje de traslado no apareció en 5 s. No se reprodujo en 33 ejecuciones posteriores (5 aisladas y 28 del archivo completo, con latencia) ni en las suites finales | Se conserva `failOnFlakyTests` en el CI; si reaparece se registra como incidente. Posible causa por confirmar: la lista de grupos no descarta respuestas reemplazadas (mismo patrón que INC-011) |
+Ninguna. La falla de CP-S26 en EJ-27 (el mensaje de traslado no apareció en 5 s; no se reprodujo en 33 ejecuciones
+posteriores) reapareció en EJ-29 y EJ-30 y su causa quedó confirmada: INC-013. La hipótesis registrada entonces (la lista de
+grupos no descarta respuestas reemplazadas) era incorrecta.
 
 ---
 
@@ -353,6 +378,6 @@ scripts (MP-05).
 
 ## Estado en Jira
 
-Los doce incidentes están registrados como *Bug* y en *En curso*: corregidos y reprobados, pendientes de integrar en
-`main` (PR #5, #8, #11 y #12). La reapertura de INC-004 y la corrección de INC-006 quedaron como comentarios en ADLCDS-119 y
-ADLCDS-121.
+INC-001 – INC-012 están corregidos, reprobados e integrados en `main` (PR #1 – #12, integrados el 2026-12-03). INC-013
+está en *En curso*: corregido y reprobado, pendiente de integrar con el PR #13. La reapertura de INC-004 y la corrección
+de INC-006 quedaron como comentarios en ADLCDS-119 y ADLCDS-121.

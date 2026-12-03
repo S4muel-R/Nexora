@@ -4,8 +4,8 @@
 |---|---|
 | Referencia | Instrucciones del Proyecto Integrador, sección 17 |
 | Técnicas | 5 porqués, Ishikawa (causa-efecto), Pareto |
-| Versión | 1.3 |
-| Fecha | 2026-11-18 |
+| Versión | 1.4 |
+| Fecha | 2026-12-03 |
 | Estado | Borrador para validar en la retrospectiva del equipo |
 
 > Las causas se apoyan en evidencia verificable (Jira, Git, registros de ejecución). Las marcadas con **[Validar]** son
@@ -246,3 +246,32 @@ latencia antes de la entrega (ACR-03) sí funcionó: detectó ambos defectos ant
 | Preventiva | Extraer un gancho común de carga que descarte respuestas de consultas reemplazadas y usarlo en todas las pantallas | Samuel | Siguiente sprint |
 | Preventiva | Lista de revisión de PR: "¿la pantalla tiene una prueba unitaria con la respuesta retrasada?" como requisito para aprobar | Wilberth | Siguiente sprint |
 
+## ACR-06 — Una falla intermitente quedó sin causa y se atribuyó a la interfaz (INC-013)
+
+**Problema.** CP-S26 falló una vez en EJ-27 y no se reprodujo en 33 ejecuciones; se registró como "falla intermitente
+sin causa confirmada" con una hipótesis de interfaz (respuestas reemplazadas, como INC-011). Al integrar el PR #12 en
+`main` la falla reapareció en el CI del PR #12 y de `main` (EJ-29, EJ-30) y dejó el flujo en rojo por `failOnFlakyTests`. El registro del servidor
+mostró la causa real en la API: «database is locked» en el traslado (INC-013).
+
+### 5 porqués — INC-013
+
+| # | Pregunta | Respuesta |
+|---|---|---|
+| 1 | ¿Por qué falló el traslado? | La API respondió 500: SQLite rechazó la escritura con «database is locked» |
+| 2 | ¿Por qué SQLite la rechazó sin esperar? | El traslado abre una transacción diferida que lee y luego escribe; otra conexión escribía y esperaba para confirmar, y SQLite resuelve ese bloqueo mutuo rechazando la escritura |
+| 3 | ¿Por qué había otra escritura al mismo tiempo? | `SESSION_SAVE_EVERY_REQUEST` (vencimiento por inactividad, ASVS V3) hace que cada petición, incluso una consulta, guarde la sesión |
+| 4 | ¿Por qué no se encontró la causa en EJ-27? | Solo se miró la captura y el mensaje de la interfaz; no se revisó el registro del servidor de esa ejecución, que ya tenía el error |
+| 5 | ¿Por qué no se revisó? | El procedimiento de fallas intermitentes del plan de pruebas no exige revisar los registros de la API; la falla se dejó en observación |
+
+**Causa raíz.** El análisis de fallas intermitentes se limitaba a la interfaz, y la configuración de la base de datos
+de las pruebas (SQLite) no se había revisado para peticiones concurrentes después de activar
+`SESSION_SAVE_EVERY_REQUEST` (CC-13). La política `failOnFlakyTests` (ACR-03) cumplió su objetivo: no dejó pasar la
+falla.
+
+### Acciones
+
+| Tipo | Acción | Responsable | Fecha |
+|---|---|---|---|
+| Correctiva | Transacciones `IMMEDIATE` con SQLite; regresión CP-A51 que reproduce el bloqueo con transacciones diferidas y pasa con la configuración del proyecto (PR #13) | Samuel | 2026-12-03 (hecho) |
+| Preventiva | Ante una falla intermitente, revisar el registro del servidor (`[WebServer]` en Playwright) y adjuntarlo como evidencia antes de proponer una causa | Samuel | 2026-12-03 (aplicado en este análisis) |
+| Preventiva | Evaluar ejecutar las pruebas de sistema del CI con PostgreSQL, igual que las de API, para que el ambiente coincida con el publicado | Luis | Siguiente sprint |
