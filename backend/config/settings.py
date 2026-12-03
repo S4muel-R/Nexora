@@ -80,6 +80,13 @@ DATABASES = {
         conn_max_age=60,
     )
 }
+# INC-013: con SESSION_SAVE_EVERY_REQUEST cada petición escribe la sesión. Una transacción
+# diferida que lee y luego escribe (p. ej. el traslado de HU09-E2) no puede tomar el bloqueo de
+# escritura mientras otro hilo escribe, y SQLite responde «database is locked» sin esperar.
+# En modo IMMEDIATE la transacción toma el bloqueo al iniciar y espera su turno.
+SQLITE_OPTIONS = {"transaction_mode": "IMMEDIATE", "timeout": 20}
+if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
+    DATABASES["default"].setdefault("OPTIONS", {}).update(SQLITE_OPTIONS)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
