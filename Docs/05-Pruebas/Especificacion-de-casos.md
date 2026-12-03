@@ -947,7 +947,7 @@ cubren CA01 – CA08; los casos del tercer incremento (CP-A31 – CP-A51, CP-U10
 | Resultado obtenido | Coincide con el esperado |
 | Estado | Aprobado |
 | Pruebas automatizadas | `test_inc_013_la_configuracion_del_proyecto_evita_el_bloqueo`<br>`test_inc_013_con_transacciones_diferidas_sqlite_rechaza_la_escritura`<br>`test_inc_013_sqlite_usa_transacciones_inmediatas` |
-| Evidencia | `evidencias/EV_INC-013_reprueba_20261203.txt` · artefacto `reportes-backend` de CI (PR #13) |
+| Evidencia | `evidencias/EV_INC-013_reprueba_20261203.txt` · artefacto `reportes-backend` de CI (PR #14) |
 | Responsable | Samuel (revisión pendiente de Luis) |
 | Fecha | 2026-12-03 |
 

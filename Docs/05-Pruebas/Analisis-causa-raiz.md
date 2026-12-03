@@ -272,6 +272,6 @@ falla.
 
 | Tipo | Acción | Responsable | Fecha |
 |---|---|---|---|
-| Correctiva | Transacciones `IMMEDIATE` con SQLite; regresión CP-A51 que reproduce el bloqueo con transacciones diferidas y pasa con la configuración del proyecto (PR #13) | Samuel | 2026-12-03 (hecho) |
+| Correctiva | Transacciones `IMMEDIATE` con SQLite; regresión CP-A51 que reproduce el bloqueo con transacciones diferidas y pasa con la configuración del proyecto (PR #14) | Samuel | 2026-12-03 (hecho) |
 | Preventiva | Ante una falla intermitente, revisar el registro del servidor (`[WebServer]` en Playwright) y adjuntarlo como evidencia antes de proponer una causa | Samuel | 2026-12-03 (aplicado en este análisis) |
 | Preventiva | Evaluar ejecutar las pruebas de sistema del CI con PostgreSQL, igual que las de API, para que el ambiente coincida con el publicado | Luis | Siguiente sprint |

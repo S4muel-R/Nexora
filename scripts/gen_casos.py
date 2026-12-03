@@ -37,7 +37,7 @@ FECHA_3 = "2026-11-18"
 EV_API_3 = "`evidencias/EV_pytest_ejecucion-7_20261118.txt` · artefacto `reportes-backend` de CI (PR #12)"
 # Corrección de INC-013 tras integrar el PR #12.
 FECHA_4 = "2026-12-03"
-EV_API_4 = "`evidencias/EV_INC-013_reprueba_20261203.txt` · artefacto `reportes-backend` de CI (PR #13)"
+EV_API_4 = "`evidencias/EV_INC-013_reprueba_20261203.txt` · artefacto `reportes-backend` de CI (PR #14)"
 NUEVOS_4 = {"CP-A51"}
 NUEVOS = {f"CP-A{n}" for n in range(31, 52)} | {f"CP-U{n}" for n in range(10, 16)} | {f"CP-S{n}" for n in range(22, 35)}
 

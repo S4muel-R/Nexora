@@ -33,7 +33,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | INC-010 | [ADLCDS-124](https://proyectosulacit.atlassian.net/browse/ADLCDS-124) | Crear grupo se habilita antes de cargar los niveles y el nivel queda vacío | Grupos (interfaz) | Media | Media | Adecuación funcional | Suite de sistema sobre la versión compilada (EJ-26) | Corregido, reprobado e integrado en `main` |
 | INC-011 | [ADLCDS-125](https://proyectosulacit.atlassian.net/browse/ADLCDS-125) | Una respuesta tardía de otra fecha reemplaza la lista de asistencia y se guarda en la fecha equivocada | Asistencia (interfaz) | Alta | Alta | Adecuación funcional · Fiabilidad | Suite con API lenta (EJ-26) | Corregido, reprobado e integrado en `main` |
 | INC-012 | [ADLCDS-126](https://proyectosulacit.atlassian.net/browse/ADLCDS-126) | Un cierre de sesión que responde tarde borra la sesión iniciada después | Autenticación (interfaz y API) | Alta | Alta | Fiabilidad | Suite con API lenta (EJ-27) | Corregido, reprobado e integrado en `main` |
-| INC-013 | [ADLCDS-127](https://proyectosulacit.atlassian.net/browse/ADLCDS-127) | El traslado de un estudiante falla con «database is locked» si hay peticiones simultáneas (SQLite) | Configuración de la base de datos (API) | Media | Alta | Fiabilidad | CI del PR #12 (`ba350ad`, EJ-29) y de `main` (EJ-30); causa de la falla intermitente de CP-S26 en EJ-27 | Corregido y reprobado · pendiente de integrar (PR #13) |
+| INC-013 | [ADLCDS-127](https://proyectosulacit.atlassian.net/browse/ADLCDS-127) | El traslado de un estudiante falla con «database is locked» si hay peticiones simultáneas (SQLite) | Configuración de la base de datos (API) | Media | Alta | Fiabilidad | CI del PR #12 (`ba350ad`, EJ-29) y de `main` (EJ-30); causa de la falla intermitente de CP-S26 en EJ-27 | Corregido y reprobado · pendiente de integrar (PR #14) |
 
 ---
 
@@ -350,7 +350,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | Con SQLite, las transacciones se abren en modo `IMMEDIATE` (toman el bloqueo de escritura al iniciar y esperan su turno hasta 20 s): `SQLITE_OPTIONS` en `config/settings.py`. PostgreSQL no cambia. |
 | Resultado de reprueba | CP-A51 reproduce el bloqueo mutuo de forma determinista con transacciones diferidas (control) y pasa con la configuración del proyecto; pytest 114/114. Prueba de estrés: 0 de 200 y 0 de 500 traslados con error. Suite de sistema completa con `CI=1` (EJ-31). |
 | Evidencia | `evidencias/EV_INC-013_ci-main_20261203.txt` · `EV_INC-013_estres_20261203.txt` · `EV_INC-013_estres-traslado.py` · `EV_INC-013_reprueba_20261203.txt` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #13. |
+| Estado | Corregido y reprobado; se cierra al integrar el PR #14. |
 
 ---
 
@@ -379,5 +379,5 @@ scripts (MP-05).
 ## Estado en Jira
 
 INC-001 – INC-012 están corregidos, reprobados e integrados en `main` (PR #1 – #12, integrados el 2026-12-03). INC-013
-está en *En curso*: corregido y reprobado, pendiente de integrar con el PR #13. La reapertura de INC-004 y la corrección
+está en *En curso*: corregido y reprobado, pendiente de integrar con el PR #14. La reapertura de INC-004 y la corrección
 de INC-006 quedaron como comentarios en ADLCDS-119 y ADLCDS-121.

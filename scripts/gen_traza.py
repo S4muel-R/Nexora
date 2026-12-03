@@ -61,7 +61,7 @@ ROWS = [
     ("N06", "RF06", "HU09-E1", f"{GRP} · `academics/serializers.py` (`GroupSerializer`)", "CP-A36, CP-U12, CP-S25",
      "INC-010 · ADLCDS-124", "`a5fe124` (Crear grupo se habilita al cargar los niveles)", "EJ-27 CP-U12, CP-S25"),
     ("N06", "RF06", "HU09-E2", f"{GRP} (`transfer`) · `config/settings.py` (`SQLITE_OPTIONS`)", "CP-A37, CP-A51, CP-U12, CP-S26",
-     "INC-013 · ADLCDS-127", "PR #13 (transacciones `IMMEDIATE` con SQLite)", "EJ-31 CP-A51, CP-S26 con `CI=1`"),
+     "INC-013 · ADLCDS-127", "PR #14 (transacciones `IMMEDIATE` con SQLite)", "EJ-31 CP-A51, CP-S26 con `CI=1`"),
     ("N06", "RF06", "HU09-E3", f"{GRP} (`add_students`) · restricción `unique_student_group_per_period`", "CP-A38, CP-U12, CP-S25"),
     ("N06", "RF06", "HU09-E4", "`academics/serializers.py` (`GroupSerializer.validate`) · restricción `unique_group_code_per_period`", "CP-A39, CP-S25"),
     ("N07", "RF07", "HU10-E1", ATT, "CP-A41, CP-U13, CP-S29",
@@ -129,7 +129,7 @@ DEFECTS = [
     ("INC-010", "ADLCDS-124", "CP-S25 sobre la versión compilada (EJ-26)", "HU09-E1", "HU09", "RF06", "CA11", "O4", "R05", "Corregido y reprobado"),
     ("INC-011", "ADLCDS-125", "CP-S29 con latencia (EJ-26)", "HU10-E1", "HU10", "RF07", "CA17", "O4", "R05", "Corregido y reprobado"),
     ("INC-012", "ADLCDS-126", "CP-S10 con latencia (EJ-27)", "HU02-E1", "HU02", "RF01", "CA01", "O4", "R03", "Corregido y reprobado"),
-    ("INC-013", "ADLCDS-127", "CP-S26 en CI del PR #12 y de `main` (EJ-29, EJ-30)", "HU09-E2", "HU09", "RF06", "CA13", "O4", "R05", "Corregido y reprobado; pendiente de integrar (PR #13)"),
+    ("INC-013", "ADLCDS-127", "CP-S26 en CI del PR #12 y de `main` (EJ-29, EJ-30)", "HU09-E2", "HU09", "RF06", "CA13", "O4", "R05", "Corregido y reprobado; pendiente de integrar (PR #14)"),
 ]
 
 lines = ["""# Matriz de trazabilidad — Nexora
@@ -149,7 +149,7 @@ CA24 del avance 1 y la sección 3 recorre la cadena en sentido inverso, desde ca
 Los RF usan la numeración de la línea base del avance 1 (CC-11): RF01 acceso y permisos, RF02 configuración de la
 plataforma, RF03 datos institucionales, RF04 estudiantes, RF05 docentes, RF06 grupos, RF07 asistencia, RF08 reportes.
 Rutas de código relativas a `backend/` (Python) y `frontend/src/` (TypeScript). Resultados de la última ejecución
-(EJ-13 – EJ-31 y CI de los PR #1 – #13).
+(EJ-13 – EJ-31 y CI de los PR #1 – #12 y #14).
 
 ## 1. Incrementos implementados (HU01 – HU12)
 
