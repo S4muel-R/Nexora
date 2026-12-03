@@ -378,6 +378,6 @@ scripts (MP-05).
 
 ## Estado en Jira
 
-INC-001 – INC-012 están corregidos, reprobados e integrados en `main` (PR #1 – #12, integrados el 2026-12-03). INC-013
-está en *En curso*: corregido y reprobado, pendiente de integrar con el PR #14. La reapertura de INC-004 y la corrección
+INC-001 – INC-012 están en *Listo*: corregidos, reprobados e integrados en `main` (PR #1 – #12, integrados el
+2026-12-03). INC-013 está en *En curso*: corregido y reprobado, pendiente de integrar con el PR #14. La reapertura de INC-004 y la corrección
 de INC-006 quedaron como comentarios en ADLCDS-119 y ADLCDS-121.
