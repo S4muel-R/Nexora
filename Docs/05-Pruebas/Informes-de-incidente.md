@@ -4,7 +4,7 @@
 |---|---|
 | Norma | ISO/IEC/IEEE 29119-3, "Incident Report" · clasificación por ISO/IEC 25010:2023 |
 | Referencia | Instrucciones del Proyecto Integrador, sección 16 · Anexo de correcciones del avance 1, secciones 7 y 9 |
-| Versión | 1.3 |
+| Versión | 1.4 |
 | Fecha | 2026-12-03 |
 | Fuente oficial | Jira ADLCDS, tipo *Bug* (ADLCDS-103, 104, 117 – 127) |
 
@@ -33,7 +33,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | INC-010 | [ADLCDS-124](https://proyectosulacit.atlassian.net/browse/ADLCDS-124) | Crear grupo se habilita antes de cargar los niveles y el nivel queda vacío | Grupos (interfaz) | Media | Media | Adecuación funcional | Suite de sistema sobre la versión compilada (EJ-26) | Corregido, reprobado e integrado en `main` |
 | INC-011 | [ADLCDS-125](https://proyectosulacit.atlassian.net/browse/ADLCDS-125) | Una respuesta tardía de otra fecha reemplaza la lista de asistencia y se guarda en la fecha equivocada | Asistencia (interfaz) | Alta | Alta | Adecuación funcional · Fiabilidad | Suite con API lenta (EJ-26) | Corregido, reprobado e integrado en `main` |
 | INC-012 | [ADLCDS-126](https://proyectosulacit.atlassian.net/browse/ADLCDS-126) | Un cierre de sesión que responde tarde borra la sesión iniciada después | Autenticación (interfaz y API) | Alta | Alta | Fiabilidad | Suite con API lenta (EJ-27) | Corregido, reprobado e integrado en `main` |
-| INC-013 | [ADLCDS-127](https://proyectosulacit.atlassian.net/browse/ADLCDS-127) | El traslado de un estudiante falla con «database is locked» si hay peticiones simultáneas (SQLite) | Configuración de la base de datos (API) | Media | Alta | Fiabilidad | CI del PR #12 (`ba350ad`, EJ-29) y de `main` (EJ-30); causa de la falla intermitente de CP-S26 en EJ-27 | Corregido y reprobado · pendiente de integrar (PR #14) |
+| INC-013 | [ADLCDS-127](https://proyectosulacit.atlassian.net/browse/ADLCDS-127) | El traslado de un estudiante falla con «database is locked» si hay peticiones simultáneas (SQLite) | Configuración de la base de datos (API) | Media | Alta | Fiabilidad | CI del PR #12 (`ba350ad`, EJ-29) y de `main` (EJ-30); causa de la falla intermitente de CP-S26 en EJ-27 | Corregido, reprobado e integrado en `main` (PR #14) |
 
 ---
 
@@ -345,12 +345,12 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Resultado esperado | Todos los traslados responden 200. |
 | Resultado obtenido | Sobre `main` (`34772bf`): 47 de 200 traslados respondieron 500, con 94 líneas «database is locked» en el registro del servidor (en una primera corrida exploratoria, 59 de 200). |
 | Severidad / prioridad | Media / Alta — el traslado falla de forma intermitente con un error 500; ocurre con SQLite (desarrollo y pruebas de sistema), no con PostgreSQL, pero deja el CI en rojo. |
-| Responsable | Samuel · revisión: pendiente Luis |
+| Responsable | Samuel · integración del PR #14 por el equipo |
 | Análisis | `SESSION_SAVE_EVERY_REQUEST = True` (renovar la sesión en cada petición, OWASP ASVS V3) hace que toda petición escriba en la base. El traslado corre en `transaction.atomic`, que en SQLite abre una transacción diferida: lee y luego escribe. Si otra conexión escribe y espera para confirmar en ese intervalo, SQLite detecta un bloqueo mutuo y rechaza la escritura de inmediato, sin usar el tiempo de espera. En EJ-27 se supuso un problema de la interfaz (mismo patrón que INC-011); el registro del servidor del CI mostró que la falla era de la API. Ver ACR-06. |
 | Corrección | Con SQLite, las transacciones se abren en modo `IMMEDIATE` (toman el bloqueo de escritura al iniciar y esperan su turno hasta 20 s): `SQLITE_OPTIONS` en `config/settings.py`. PostgreSQL no cambia. |
-| Resultado de reprueba | CP-A51 reproduce el bloqueo mutuo de forma determinista con transacciones diferidas (control) y pasa con la configuración del proyecto; pytest 114/114. Prueba de estrés: 0 de 200 y 0 de 500 traslados con error. Suite de sistema completa con `CI=1` (EJ-31). |
+| Resultado de reprueba | CP-A51 reproduce el bloqueo mutuo de forma determinista con transacciones diferidas (control) y pasa con la configuración del proyecto; pytest 114/114. Prueba de estrés: 0 de 200 y 0 de 500 traslados con error. Suite de sistema completa con `CI=1` (EJ-31). CI del PR #14 en verde (EJ-32) y CI de `main` en verde tras integrarlo (`6705473`, ejecución [47230621390](https://github.com/S4muel-R/Nexora/actions/runs/47230621390), EJ-33). |
 | Evidencia | `evidencias/EV_INC-013_ci-main_20261203.txt` · `EV_INC-013_estres_20261203.txt` · `EV_INC-013_estres-traslado.py` · `EV_INC-013_reprueba_20261203.txt` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #14. |
+| Estado | Cerrado: corregido, reprobado e integrado en `main` (PR #14, `6705473`, 2026-12-03); ADLCDS-127 en *Listo*. |
 
 ---
 
@@ -378,6 +378,6 @@ scripts (MP-05).
 
 ## Estado en Jira
 
-INC-001 – INC-012 están en *Listo*: corregidos, reprobados e integrados en `main` (PR #1 – #12, integrados el
-2026-12-03). INC-013 está en *En curso*: corregido y reprobado, pendiente de integrar con el PR #14. La reapertura de INC-004 y la corrección
+Los 13 incidentes están en *Listo*: corregidos, reprobados e integrados en `main` (INC-001 – INC-012 con los PR #1 – #12
+e INC-013 con el PR #14, todos el 2026-12-03). La reapertura de INC-004 y la corrección
 de INC-006 quedaron como comentarios en ADLCDS-119 y ADLCDS-121.
