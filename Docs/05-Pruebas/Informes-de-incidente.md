@@ -4,7 +4,7 @@
 |---|---|
 | Norma | ISO/IEC/IEEE 29119-3, "Incident Report" · clasificación por ISO/IEC 25010:2023 |
 | Referencia | Instrucciones del Proyecto Integrador, sección 16 · Anexo de correcciones del avance 1, secciones 7 y 9 |
-| Versión | 1.4 |
+| Versión | 1.5 |
 | Fecha | 2026-12-03 |
 | Fuente oficial | Jira ADLCDS, tipo *Bug* (ADLCDS-103, 104, 117 – 127) |
 
@@ -57,7 +57,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | `extra_kwargs = {"is_active": {"default": True}}`; prueba de regresión para multipart y JSON. Commit `356df07`, rama `fix/ADLCDS-103-estudiante-inactivo` (PR #5). |
 | Resultado de reprueba | EJ-02: 56/56 aprobadas, incluida CP-A16. CI de PR #5 en PostgreSQL: 56/56 (EJ-11). |
 | Evidencia | Falla: `evidencias/EV_pytest_ejecucion-1_20261104.txt` · `evidencias/EV_INC-001_falla-CI_20261105.txt` (CI, PostgreSQL) · Reprueba: `evidencias/EV_pytest_reprueba-INC-001_20261104.txt` · `evidencias/e2e/EV_CP-S11_registrado_*.png` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR en `main` con CI en verde. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #5 (2026-12-03); en *Listo*. |
 
 ---
 
@@ -81,7 +81,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | Mensajes propios para `required`, `null` e `invalid` en `birth_date`; pruebas de regresión con fecha vacía, nula y mal formada. Commit `5418908`, rama `fix/ADLCDS-104-mensaje-fecha` (PR #8). |
 | Resultado de reprueba | API 60/60 (EJ-07); interfaz manual (EJ-08); Playwright CP-S13 en computadora y teléfono (EJ-10, EJ-14, EJ-18). |
 | Evidencia | Falla: `evidencias/EV_INC-002_falla_20261104.jpg` · Reprueba: `evidencias/EV_INC-002_reprueba_20261104.jpg` · `evidencias/e2e/EV_CP-S13_mensaje-fecha_*.png` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR en `main` con CI en verde. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #8 (2026-12-03); en *Listo*. |
 
 ---
 
@@ -105,7 +105,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | Variable `DJANGO_HTTPS` (falsa por defecto para el desarrollo local) que activa `SECURE_SSL_REDIRECT`, `SECURE_PROXY_SSL_HEADER`, cookies seguras y HSTS. Commit `e867548`, PR #11. W021 (lista de precarga HSTS) se acepta: es una decisión casi irreversible que no corresponde a un prototipo. |
 | Resultado de reprueba | CP-A26: con HTTPS solo queda W021; sin HTTPS sigue W008 (la prueba lo verifica). pytest 63/63 (EJ-18). |
 | Evidencia | `evidencias/seguridad/EV_INC-003_check-deploy_20261105.txt` (antes y después) · `evidencias/EV_pytest_ejecucion-4_20261105.txt` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #11. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #11 (2026-12-03); en *Listo*. |
 
 ---
 
@@ -132,7 +132,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección 2 | Registrar estudiante y Editar se habilitan solo cuando los niveles ya cargaron. Commit `f15dec5`, PR #11. |
 | Reprueba 2 | CP-U05 actualizado (botón deshabilitado mientras carga). Suite con latencia: 84/84 sin reintentos (EJ-22). Suite normal: 42/42 sin reintentos. |
 | Evidencia | Falla: `evidencias/EV_INC-004_falla-CI_telefono_20261105.png` · `EV_INC-004_falla-CI_computadora_20261105.png` · `EV_INC-004_falla-CI-contexto_20261105.md` · `EV_INC-004_falla_20261105.txt` · `EV_INC-004_falla-local-sin-correccion_20261105.png` · Reapertura: `EV_playwright_latencia-1_20261105.txt` · Reprueba: `EV_INC-004_reprueba_20261105.txt` · `e2e/EV_CP-S18_nivel-preseleccionado_*.png` · `EV_playwright_latencia-2_20261105.txt` · `EV_playwright_ejecucion-4_20261105.txt` |
-| Estado | Corregido y reprobado (segunda corrección); se cierra al integrar el PR #11. |
+| Estado | Corregido y reprobado (segunda corrección); integrado en `main` con el PR #11 (2026-12-03); en *Listo*. |
 
 ---
 
@@ -156,7 +156,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | vitest y @vitest/coverage-v8 3.2 → 4.1.12 (versión publicada el 2026-10-15 con la corrección; se descartó la 5.1.0 por tener 3 días) y `npm audit fix`. Commit `c42730e`, PR #11. |
 | Resultado de reprueba | `npm audit --omit=dev`: 0. `npm audit`: 7 moderados de minimatch 10.2.6 vía typescript-eslint; la corrección exige minimatch 11 (publicada hace 9 días), que typescript-eslint aún no admite. **Riesgo residual aceptado**: denegación de servicio con patrones glob en una herramienta de análisis que solo recibe patrones del propio equipo. Se revisa en el Sprint 4. Vitest 15/15 con la versión nueva (EJ-18). |
 | Evidencia | `evidencias/seguridad/EV_SEG-npm-audit_antes_20261105.txt` · `EV_SEG-npm-audit_despues_20261105.txt` · `evidencias/EV_vitest_ejecucion-2_20261105.txt` |
-| Estado | Corregido con riesgo residual aceptado; se cierra al integrar el PR #11. |
+| Estado | Corregido con riesgo residual aceptado; integrado en `main` con el PR #11 (2026-12-03); en *Listo*. |
 
 ---
 
@@ -182,7 +182,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Hallazgo durante la reprueba | Con la API lenta (EJ-24), la primera versión dejaba iniciar sesión mientras se completaba un cierre pendiente: la respuesta de ese cierre borraba la cookie de la sesión nueva (CP-S10 y CP-S16 fallaron 3 veces en 80). Se corrigió antes de integrar: la pantalla de ingreso espera a que termine la validación de la sesión. |
 | Resultado de reprueba | CP-A28 (cookie HttpOnly, SameSite, vencimiento), CP-A29 (CSRF obligatorio), CP-U08 (la interfaz no guarda credenciales y envía `X-CSRFToken`), CP-SEG04 aprobado. pytest 69/69, Vitest 28/28, Playwright 42/42 en desarrollo y 42/42 sobre la versión compilada, 84/84 con latencia (EJ-24). |
 | Evidencia | `evidencias/EV_pytest_ejecucion-6_20261105.txt` · `EV_vitest_ejecucion-4_20261105.txt` · `EV_playwright_ejecucion-5_20261105.txt` · `EV_playwright_compilada_20261105.txt` · Hallazgo en la reprueba: `EV_playwright_latencia-3_INC-006-falla_20261105.txt` · `EV_INC-006_reprueba-latencia-falla_computadora_20261105.png` · Reprueba final: `EV_playwright_latencia-4_20261105.txt` · [Revisión de seguridad](Revision-seguridad.md), control V3 |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #11. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #11 (2026-12-03); en *Listo*. |
 
 ---
 
@@ -206,7 +206,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | `@authentication_classes([])` en `login`; el cliente solo cierra la sesión si el 401 corresponde al token vigente; el contexto descarta la validación pendiente al iniciar sesión. Commit `9599320`, PR #11. |
 | Resultado de reprueba | CP-A27 y CP-U06 fallan sin la corrección y pasan con ella. CP-S19: falla sin la corrección (EV) y pasa con ella. Regresión: pytest 63/63, Vitest 15/15, Playwright 38/38 (EJ-18). Estabilidad: CP-S10, CP-S11, CP-S18 y CP-S19 × 5 repeticiones sin reintentos, 40/40. |
 | Evidencia | Falla: `evidencias/EV_INC-007_falla-CI_telefono_20261105.png` · `EV_INC-007_falla-CI-contexto_20261105.md` · `EV_INC-007_falla-local_computadora_20261105.png` · `EV_INC-007_falla-local_20261105.txt` · Reprueba: `e2e/EV_CP-S19_sesion-conservada_*.png` · `EV_playwright_ejecucion-3_20261105.txt` · `EV_playwright_estabilidad_20261105.txt` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #11. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #11 (2026-12-03); en *Listo*. |
 
 ---
 
@@ -230,7 +230,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | Indicador de vigencia en la limpieza del efecto (`active = false`): la respuesta de una carga descartada no cambia el estado. Commit `f15dec5`, PR #11. |
 | Resultado de reprueba | CP-S20 falla sin la corrección (computadora y teléfono) y pasa con ella; CP-S09 y CP-S20 × 3 repeticiones sin reintentos, 12/12 (EJ-22). |
 | Evidencia | Falla: `evidencias/EV_INC-008_falla-local_computadora_20261105.png` · `EV_INC-008_falla-local_20261105.txt` · captura del CI en `evidencias/ci/` · Reprueba: `e2e/EV_CP-S20_valor-conservado_*.png` · `EV_playwright_ejecucion-4_20261105.txt` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #11. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #11 (2026-12-03); en *Listo*. |
 
 ---
 
@@ -254,7 +254,7 @@ alternativa o es un riesgo de seguridad que requiere otra condición; **Baja** c
 | Corrección | El token se borra antes de avisar al servidor; el aviso usa `keepalive` para completarse aunque la página se cierre. Commit `f15dec5`, PR #11. Con la sesión en cookie HttpOnly (INC-006, `796cef8`) la interfaz no puede borrar la cookie: deja una marca de cierre pendiente que, si el aviso no llegó, se completa al volver a abrir la aplicación antes de restaurar la sesión. |
 | Resultado de reprueba | CP-U07 y CP-S21 fallan sin la corrección y pasan con ella. Suite con latencia 84/84; suite normal 42/42 sin reintentos (EJ-22). Con la sesión en cookie, CP-S21 aborta el primer aviso de cierre y comprueba en la API que la sesión quedó cerrada: falla sin la marca de cierre pendiente (`EV_INC-009_falla-cookie-sin-cierre-pendiente_*`) y pasa con ella (EJ-24). |
 | Evidencia | Falla: `evidencias/EV_INC-009_falla-local_computadora_20261105.png` (tras recargar, la sesión sigue abierta) · `EV_INC-009_falla-local_20261105.txt` · `EV_playwright_latencia-1_20261105.txt` · Reprueba: `e2e/EV_CP-S21_sesion-cerrada_*.png` · `EV_vitest_ejecucion-3_20261105.txt` · `EV_playwright_latencia-2_20261105.txt` |
-| Estado | Corregido y reprobado; se cierra al integrar el PR #11. |
+| Estado | Corregido, reprobado e integrado en `main` con el PR #11 (2026-12-03); en *Listo*. |
 
 ---
 
