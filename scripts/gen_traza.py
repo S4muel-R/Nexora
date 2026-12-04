@@ -129,7 +129,7 @@ DEFECTS = [
     ("INC-010", "ADLCDS-124", "CP-S25 sobre la versión compilada (EJ-26)", "HU09-E1", "HU09", "RF06", "CA11", "O4", "R05", "Corregido y reprobado"),
     ("INC-011", "ADLCDS-125", "CP-S29 con latencia (EJ-26)", "HU10-E1", "HU10", "RF07", "CA17", "O4", "R05", "Corregido y reprobado"),
     ("INC-012", "ADLCDS-126", "CP-S10 con latencia (EJ-27)", "HU02-E1", "HU02", "RF01", "CA01", "O4", "R03", "Corregido y reprobado"),
-    ("INC-013", "ADLCDS-127", "CP-S26 en CI del PR #12 y de `main` (EJ-29, EJ-30)", "HU09-E2", "HU09", "RF06", "CA13", "O4", "R05", "Corregido y reprobado; pendiente de integrar (PR #14)"),
+    ("INC-013", "ADLCDS-127", "CP-S26 en CI del PR #12 y de `main` (EJ-29, EJ-30)", "HU09-E2", "HU09", "RF06", "CA13", "O4", "R05", "Corregido, reprobado e integrado (PR #14); cerrado"),
 ]
 
 lines = ["""# Matriz de trazabilidad — Nexora
@@ -137,7 +137,7 @@ lines = ["""# Matriz de trazabilidad — Nexora
 | Campo | Valor |
 |---|---|
 | Referencia | Instrucciones del Proyecto Integrador, sección 19 · Anexo de correcciones del avance 1, sección 5 |
-| Versión | 1.3 |
+| Versión | 1.4 |
 | Fecha | 2026-12-03 |
 | Fuentes | [Catálogo de requisitos](Catalogo-de-requisitos.md) · [Especificación de casos](../05-Pruebas/Especificacion-de-casos.md) · [Registro de ejecución](../05-Pruebas/Registro-de-ejecucion.md) · [Informes de incidente](../05-Pruebas/Informes-de-incidente.md) · Jira ADLCDS ([backlog exportado](../01-Planificacion/Backlog-Jira.md)) |
 

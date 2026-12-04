@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Norma | ISO/IEC/IEEE 29119-3, "Test Execution Log" |
-| Versión | 1.3 |
+| Versión | 1.4 |
 | Fecha | 2026-12-03 |
 | Casos | [Especificación de casos](Especificacion-de-casos.md) |
 
@@ -48,8 +48,9 @@ defectos del producto).
 | EJ-30 | 2026-12-03 | CI de `main` tras integrar el PR #12 | GitHub Actions, igual que EJ-29 | `34772bf` | 161 + 68 + 34 | 161 + 67 + 34 | 1 intermitente | Misma falla de CP-S26 en teléfono y el mismo error del servidor (INC-013); `main` queda en rojo. Localmente sobre `34772bf`: pytest 111/111, ruff y `makemigrations --check` sin hallazgos, Vitest 50/50, `vite build` correcto | [Ejecución 47224095320](https://github.com/S4muel-R/Nexora/actions/runs/47224095320) · `evidencias/EV_INC-013_ci-main_20261203.txt` |
 | EJ-31 | 2026-12-03 | Corrección de INC-013 y regresión | Local, Windows 11, Python 3.13, SQLite 3.50.4, Chromium (Playwright 1.64.1), `CI=1` | rama `fix/ADLCDS-127-sqlite-bloqueo` | 114 + 68 | 114 + 68 | 0 | pytest 114/114 (cobertura 95 %) y ruff sin hallazgos; CP-A51 discrimina: el control con transacciones diferidas reproduce el bloqueo y sin la corrección la prueba de la configuración falla. Playwright 68/68 con `CI=1`, sin reintentos ni «database is locked» en el registro del servidor. Estrés del traslado: 47 de 200 con error sobre `main`, 0 de 200 y 0 de 500 con la corrección | `evidencias/EV_INC-013_estres_20261203.txt` · `EV_INC-013_reprueba_20261203.txt` · `EV_INC-013_reprueba-e2e_20261203.txt` |
 | EJ-32 | 2026-12-03 | Regresión completa en CI del PR #14 (INC-013) | GitHub Actions, PostgreSQL 16 (API) · SQLite (sistema) | `f7b3a3c` | 164 + 68 + 34 | 163 + 68 + 34 | 0 | En verde, sin reintentos ni «database is locked»: pytest 113 aprobadas y 1 omitida (la comprobación de `IMMEDIATE` solo aplica con SQLite; las dos pruebas de concurrencia de CP-A51 sí corren), Vitest 50/50, Playwright 68/68 y 34/34 sobre la versión compilada. Las ejecuciones de `1dbdd3e` – `0b713c6` del mismo PR también en verde | [Ejecución 47227345605](https://github.com/S4muel-R/Nexora/actions/runs/47227345605) |
+| EJ-33 | 2026-12-03 | Regresión completa tras integrar el PR #14 (cierre de INC-013) | GitHub Actions, PostgreSQL 16 (API) · SQLite (sistema); local, Windows 11, Python 3.13, SQLite 3.50.4, Chromium (Playwright 1.64.1), `CI=1` | `main` `6705473` | 164 + 68 + 34 (CI) · 114 + 50 + 68 (local) | 163 + 68 + 34 · 114 + 50 + 68 | 0 | CI en verde sin reintentos: pytest 113 aprobadas y 1 omitida, Vitest 50/50, Playwright 68/68 y 34/34 sobre la versión compilada, sin intermitentes. Local sobre el mismo commit: ruff y `makemigrations --check` sin hallazgos, pytest 114/114, ESLint sin hallazgos, Vitest 50/50, `vite build` correcto y Playwright 68/68 con `CI=1`. INC-013 pasa a *Listo* (ADLCDS-127) | [Ejecución 47230621390](https://github.com/S4muel-R/Nexora/actions/runs/47230621390) |
 
-## 2. Detalle de EJ-11, EJ-17 – EJ-20, EJ-23, EJ-25, EJ-28 – EJ-30 y EJ-32 (GitHub Actions)
+## 2. Detalle de EJ-11, EJ-17 – EJ-20, EJ-23, EJ-25, EJ-28 – EJ-30, EJ-32 y EJ-33 (GitHub Actions)
 
 Cada PR ejecuta el flujo `.github/workflows/ci.yml` (desde `f4e6a01` también en los PR encadenados). Los artefactos
 `reportes-backend` (cobertura y JUnit), `reportes-frontend` y `evidencias-e2e` (informe HTML de Playwright y capturas)
@@ -77,6 +78,7 @@ quedan en cada ejecución.
 | #12 | ídem | `ba350ad` (incorpora `main`) | [47007555086](https://github.com/S4muel-R/Nexora/actions/runs/47007555086) · [47007555270](https://github.com/S4muel-R/Nexora/actions/runs/47007555270) | 111/111 | 50/50 | 68/68 · 67 + **1 intermitente** (CP-S26) | Verde · **Rojo** (INC-013) |
 | `main` | — | `34772bf` (integración del PR #12) | [47224095320](https://github.com/S4muel-R/Nexora/actions/runs/47224095320) | 111/111 | 50/50 | 67 + **1 intermitente** (CP-S26) | **Rojo** (INC-013) |
 | [#14](https://github.com/S4muel-R/Nexora/pull/14) | `fix/ADLCDS-127-sqlite-bloqueo` | `f7b3a3c` | [47227345605](https://github.com/S4muel-R/Nexora/actions/runs/47227345605) | 113/113 + 1 omitida | 50/50 | 68/68 + 34/34 compilada, sin intermitentes | Verde |
+| `main` | — | `6705473` (integración del PR #14) | [47230621390](https://github.com/S4muel-R/Nexora/actions/runs/47230621390) | 113/113 + 1 omitida | 50/50 | 68/68 + 34/34 compilada, sin intermitentes | Verde |
 
 Las diferencias de SQLite a PostgreSQL que preocupaban en el plan (unicidad sin distinguir mayúsculas, restricciones)
 no produjeron fallas: las mismas pruebas pasan en ambos motores.
@@ -96,9 +98,9 @@ no produjeron fallas: las mismas pruebas pasan en ambos motores.
 
 | Ejecución final por nivel | Ejecutadas | Aprobadas | % |
 |---|---|---|---|
-| API e integración (EJ-31) | 114 | 114 | 100 % |
+| API e integración (EJ-31, EJ-33) | 114 | 114 | 100 % |
 | Unitarias de interfaz (EJ-30, sin cambios en EJ-31) | 50 | 50 | 100 % |
-| Sistema, incluida accesibilidad (EJ-31, `CI=1`) | 68 | 68 | 100 % |
+| Sistema, incluida accesibilidad (EJ-31 y EJ-33, `CI=1`) | 68 | 68 | 100 % |
 | **Total automatizadas** | **232** | **232** | **100 %** |
 | Sistema sobre la versión compilada (EJ-27) | 68 | 68 | 100 % |
 | Robustez con latencia (EJ-27) | 68 | 68 | 100 % |
