@@ -4,6 +4,27 @@ Plataforma web de gestión educativa para kínderes, escuelas y colegios. La pri
 estudiantes, docentes y grupos, el registro de asistencia y la consulta de reportes básicos, con acceso según la función
 de cada persona.
 
+## Abrir y ejecutar en VS Code
+
+Requisitos: [Python 3.12 o superior](https://www.python.org/downloads/) y [Node.js 22](https://nodejs.org/). No hace
+falta Docker ni PostgreSQL: la aplicación usa SQLite y carga datos ficticios.
+
+1. Abra esta carpeta en VS Code (*File > Open Folder*).
+2. La primera vez: *Terminal > Run Task… > Instalar Nexora*.
+3. Para ejecutar: **Ctrl+Shift+B** (*Ejecutar Nexora*). Se inician la API y la interfaz, y se abre
+   http://localhost:5173 en el navegador.
+4. Para detener: cierre las terminales *API* e *Interfaz* (ícono de papelera).
+
+Cuentas de demostración (datos inventados; misma contraseña para todas: `Nexora-Demo-2026`):
+
+| Cuenta | Rol |
+|---|---|
+| `plataforma@nexora.test` | Administración de la plataforma |
+| `admin@robles.test` | Administración de una institución (Escuela Los Robles) |
+| `docente@robles.test` | Docente con grupo y asistencia |
+
+Las pruebas se ejecutan con *Terminal > Run Task… > Pruebas*.
+
 ## Estructura del repositorio
 
 - [`backend/`](backend) — API en Django + Django REST Framework, pruebas con pytest.

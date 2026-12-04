@@ -1,0 +1,87 @@
+{
+  // Nexora en VS Code: 1) Terminal > Run Task > "Instalar Nexora" (una vez); 2) Ctrl+Shift+B.
+  "version": "2.0.0",
+  "windows": {
+    "options": {
+      "shell": {
+        "executable": "powershell.exe",
+        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "label": "Instalar Nexora",
+      "detail": "Crea backend/.venv, instala la API y la interfaz (solo la primera vez)",
+      "type": "shell",
+      "command": "if (-not (Test-Path backend/.venv)) { python -m venv backend/.venv }; backend/.venv/Scripts/python -m pip install -r backend/requirements-dev.txt; if ($LASTEXITCODE -ne 0) { exit 1 }; Set-Location frontend; npm ci",
+      "linux": {
+        "command": "[ -d backend/.venv ] || python3 -m venv backend/.venv; backend/.venv/bin/python -m pip install -r backend/requirements-dev.txt && cd frontend && npm ci"
+      },
+      "osx": {
+        "command": "[ -d backend/.venv ] || python3 -m venv backend/.venv; backend/.venv/bin/python -m pip install -r backend/requirements-dev.txt && cd frontend && npm ci"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "API",
+      "detail": "Base SQLite con datos ficticios y API en http://localhost:8000",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}/backend",
+        "env": {
+          "DJANGO_DEBUG": "true",
+          "CORS_ALLOWED_ORIGINS": "http://localhost:5173,http://localhost:5174,http://localhost:5175"
+        }
+      },
+      "command": ".venv/Scripts/python manage.py migrate; .venv/Scripts/python manage.py seed_demo; .venv/Scripts/python manage.py runserver 8000",
+      "linux": {
+        "command": ".venv/bin/python manage.py migrate && .venv/bin/python manage.py seed_demo && .venv/bin/python manage.py runserver 8000"
+      },
+      "osx": {
+        "command": ".venv/bin/python manage.py migrate && .venv/bin/python manage.py seed_demo && .venv/bin/python manage.py runserver 8000"
+      },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "nexora" },
+      "problemMatcher": {
+        "owner": "nexora-api",
+        "pattern": { "regexp": "^__sin_problemas__$" },
+        "background": {
+          "beginsPattern": "Operations to perform|Watching for file changes",
+          "endsPattern": "Starting development server|Quit the server"
+        }
+      }
+    },
+    {
+      "label": "Interfaz",
+      "detail": "Interfaz en http://localhost:5173 (abre el navegador)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "command": "npm run dev -- --open",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "nexora" },
+      "problemMatcher": {
+        "owner": "nexora-web",
+        "pattern": { "regexp": "^__sin_problemas__$" },
+        "background": { "beginsPattern": "vite", "endsPattern": "Local:" }
+      }
+    },
+    {
+      "label": "Ejecutar Nexora",
+      "detail": "Inicia la API y la interfaz (Ctrl+Shift+B)",
+      "dependsOn": ["API", "Interfaz"],
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Pruebas",
+      "detail": "Pruebas de la API (pytest) y de la interfaz (Vitest)",
+      "type": "shell",
+      "command": "Set-Location backend; .venv/Scripts/python -m pytest; Set-Location ../frontend; npm test",
+      "linux": { "command": "cd backend && .venv/bin/python -m pytest && cd ../frontend && npm test" },
+      "osx": { "command": "cd backend && .venv/bin/python -m pytest && cd ../frontend && npm test" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
